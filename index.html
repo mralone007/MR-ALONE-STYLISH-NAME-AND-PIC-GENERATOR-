@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr Alone Stylish Name And Pic Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Nastaliq+Urdu:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E3EDE9;
+    --bg-light:#F3F8F6;
+    --bg-dark:#C9D8D3;
+    --ink:#0E3B34;
+    --pink:#0E9C7C;
+    --gold:#0B7A63;
+    --paper:#0E3B34;
+    --teal:#12A78A;
+    --ink-soft:#EDF5F2;
+    --shadow-dark: rgba(163,184,177,0.6);
+    --shadow-light: rgba(255,255,255,0.9);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    min-height:100vh;
+    padding:32px 20px 80px;
+  }
+  .wrap{max-width:920px; margin:0 auto;}
+
+  header{text-align:center; margin-bottom:40px;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.25em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(40px, 9vw, 72px);
+    line-height:0.95;
+    letter-spacing:0.01em;
+    text-transform:uppercase;
+    color:var(--ink);
+  }
+  .sub{
+    font-size:15px;
+    color:rgba(14,59,52,0.65);
+    margin-top:12px;
+    max-width:480px;
+    margin-left:auto;
+    margin-right:auto;
+  }
+
+  .panel{
+    background:var(--bg);
+    border-radius:24px;
+    padding:28px;
+    margin-bottom:28px;
+    box-shadow:
+      9px 9px 18px var(--shadow-dark),
+      -9px -9px 18px var(--shadow-light);
+  }
+  .panel-label{
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--teal);
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .panel-label::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--teal); display:inline-block;}
+
+  input[type=text]{
+    width:100%;
+    background:var(--bg);
+    border:none;
+    border-radius:14px;
+    color:var(--ink);
+    font-family:'Poppins', sans-serif;
+    font-size:20px;
+    font-weight:600;
+    padding:16px 18px;
+    outline:none;
+    box-shadow:
+      inset 6px 6px 12px var(--shadow-dark),
+      inset -6px -6px 12px var(--shadow-light);
+    transition:box-shadow 0.15s ease;
+  }
+  input[type=text]:focus{box-shadow:
+      inset 4px 4px 10px var(--shadow-dark),
+      inset -4px -4px 10px var(--shadow-light),
+      0 0 0 2px var(--teal);}
+  input[type=text]::placeholder{color:rgba(14,59,52,0.35);}
+
+  .styles-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:12px;
+    margin-top:20px;
+  }
+  .style-card{
+    background:var(--bg);
+    border-radius:16px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    cursor:pointer;
+    box-shadow:
+      6px 6px 12px var(--shadow-dark),
+      -6px -6px 12px var(--shadow-light);
+    transition:transform 0.1s ease;
+  }
+  .style-card:hover{transform:translateY(-2px);}
+  .style-text{
+    font-size:18px;
+    word-break:break-word;
+    flex:1;
+    color:var(--ink);
+  }
+  .copy-btn{
+    font-family:'Space Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    border-radius:8px;
+    padding:8px 10px;
+    cursor:pointer;
+    flex-shrink:0;
+    font-weight:700;
+  }
+  .copy-btn:active{transform:scale(0.94);}
+  .copy-btn.copied{background:var(--gold);}
+
+  .empty-state{
+    text-align:center;
+    color:rgba(14,59,52,0.4);
+    font-size:14px;
+    padding:30px 10px;
+  }
+
+  /* Logo panel */
+  .logo-layout{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:28px;
+  }
+  @media(max-width:640px){ .logo-layout{grid-template-columns:1fr;} }
+
+  .controls-col label{
+    display:block;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:rgba(14,59,52,0.5);
+    margin:16px 0 8px;
+  }
+  .controls-col label:first-child{margin-top:0;}
+  .swatches{display:flex; gap:10px; flex-wrap:wrap;}
+  .swatch{
+    width:34px; height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    border:3px solid transparent;
+    box-shadow:3px 3px 6px var(--shadow-dark), -3px -3px 6px var(--shadow-light);
+    transition:border-color 0.15s ease;
+  }
+  .swatch.active{border-color:var(--ink);}
+
+  .shape-btns{display:flex; gap:8px;}
+  .shape-btn{
+    flex:1;
+    background:var(--bg);
+    border:none;
+    color:var(--ink);
+    font-family:'Poppins';
+    font-size:13px;
+    font-weight:600;
+    padding:10px;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light);
+  }
+  .shape-btn.active{color:var(--teal); box-shadow:inset 3px 3px 6px var(--shadow-dark), inset -3px -3px 6px var(--shadow-light);}
+
+  .canvas-col{display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:16px;}
+  canvas{
+    width:100%;
+    max-width:280px;
+    border-radius:16px;
+    background:var(--bg-light);
+    box-shadow:inset 4px 4px 10px var(--shadow-dark), inset -4px -4px 10px var(--shadow-light);
+  }
+  .download-btn{
+    font-family:'Space Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    background:var(--teal);
+    color:#fff;
+    border:none;
+    border-radius:12px;
+    padding:14px 24px;
+    font-weight:700;
+    cursor:pointer;
+    width:100%;
+    max-width:280px;
+    box-shadow:5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  }
+  .download-btn:active{transform:scale(0.98);}
+
+  footer{
+    text-align:center;
+    font-family:'Space Mono', monospace;
+    font-size:11px;
+    color:rgba(14,59,52,0.35);
+    margin-top:40px;
+    letter-spacing:0.05em;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Mr Alone Studio</div>
+    <h1>Stylish Name And Pic Generator</h1>
+    <p class="sub">Type your name once — get stylish text variations and a matching logo badge you can download.</p>
+  </header>
+
+  <div class="panel" style="text-align:center;">
+    <a href="https://whatsapp.com/channel/0029Vb89Q0JICVfpGsjlai2v" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#0b1a0f; font-family:'Poppins'; font-weight:700; font-size:15px; padding:14px 28px; border-radius:30px; text-decoration:none; box-shadow:5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);">
+      📢 Join Mr Alone WhatsApp Channel
+    </a>
+  </div>
+
+  <div class="panel">
+    <div class="panel-label">Your Name</div>
+    <div style="display:flex; gap:10px; align-items:stretch;">
+      <input type="text" id="nameInput" placeholder="e.g. Mr Alone" maxlength="30" autocomplete="off" style="flex:1;">
+      <button id="lockNameBtn" style="flex-shrink:0; width:56px; background:var(--bg); border:none; border-radius:14px; font-size:22px; cursor:pointer; box-shadow:6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);">🔓</button>
+    </div>
+    <p id="lockStatus" style="font-size:12px; color:rgba(14,59,52,0.5); margin-top:8px; display:none;">🔒 Name locked — tap the lock to edit again.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-label">Stylish Versions</div>
+    <div class="styles-grid" id="stylesGrid">
+      <div class="empty-state" id="emptyStyles">Start typing above to see stylish versions here.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="logoPanel">
+    <div class="panel-label" style="display:flex; justify-content:space-between; align-items:center;">
+      <span>Logo Badge</span>
+      <button id="lockLogoBtn" style="background:var(--bg); border:none; border-radius:10px; padding:6px 12px; font-size:12px; font-family:'Space Mono'; cursor:pointer; box-shadow:4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); color:var(--ink);">🔓 Lock All</button>
+    </div>
+    <div class="logo-layout">
+      <div class="controls-col">
+        <label>Avatar</label>
+        <div class="shape-btns" id="avatarBtns">
+          <button class="shape-btn active" data-avatar="boy">Boy</button>
+          <button class="shape-btn" data-avatar="girl">Girl</button>
+          <button class="shape-btn" data-avatar="initials">Initials</button>
+        </div>
+
+        <label>Frame Shape</label>
+        <div class="shape-btns" id="shapeBtns">
+          <button class="shape-btn active" data-shape="circle">Circle</button>
+          <button class="shape-btn" data-shape="hex">Hexagon</button>
+          <button class="shape-btn" data-shape="square">Square</button>
+        </div>
+
+        <label>Background Color</label>
+        <div class="swatches" id="bgSwatches"></div>
+
+        <label>Outfit / Text Color</label>
+        <div class="swatches" id="fgSwatches"></div>
+      </div>
+      <div class="canvas-col">
+        <canvas id="logoCanvas" width="600" height="600"></canvas>
+        <button class="download-btn" id="downloadBtn">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="photoPanel">
+    <div class="panel-label" style="display:flex; justify-content:space-between; align-items:center;">
+      <span>Photo DP with Name</span>
+      <button id="lockPhotoAllBtn" style="background:var(--bg); border:none; border-radius:10px; padding:6px 12px; font-size:12px; font-family:'Space Mono'; cursor:pointer; box-shadow:4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); color:var(--ink);">🔓 Lock All</button>
+    </div>
+    <div class="logo-layout">
+      <div class="controls-col">
+        <label>Name on Photo</label>
+        <div style="display:flex; gap:10px; align-items:stretch;">
+          <input type="text" id="photoNameInput" placeholder="e.g. Mr Alone" maxlength="30" autocomplete="off" style="flex:1;">
+          <button id="lockPhotoNameBtn" style="flex-shrink:0; width:52px; background:var(--bg); border:none; border-radius:14px; font-size:20px; cursor:pointer; box-shadow:6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);">🔓</button>
+        </div>
+        <p id="photoLockStatus" style="font-size:12px; color:rgba(14,59,52,0.5); margin-top:6px; display:none;">🔒 Locked — this name stays on the photo until you unlock it.</p>
+
+        <label>Urdu Name (optional)</label>
+        <div style="display:flex; gap:10px; align-items:stretch;">
+          <input type="text" id="urduNameInput" dir="rtl" placeholder="مثلاً مسٹر الون" style="font-family:'Noto Nastaliq Urdu', serif; font-size:18px; flex:1;">
+          <button id="lockUrduNameBtn" style="flex-shrink:0; width:52px; background:var(--bg); border:none; border-radius:14px; font-size:20px; cursor:pointer; box-shadow:6px 6px 12px var(--shadow-dark), -6px -6px 12px var(--shadow-light);">🔓</button>
+        </div>
+        <p id="urduLockStatus" style="font-size:12px; color:rgba(14,59,52,0.5); margin-top:6px; margin-bottom:4px; display:none;">🔒 Locked — this Urdu name stays on the photo until you unlock it.</p>
+
+        <label>Upload Photo</label>
+        <input type="file" id="photoInput" accept="image/*" style="width:100%; color:var(--paper); font-size:13px;">
+
+        <label>Name Size</label>
+        <input type="range" id="nameSizeSlider" min="50" max="160" value="100" style="width:100%;">
+
+        <label>Name Position (or drag on photo)</label>
+        <input type="range" id="namePosSlider" min="0" max="100" value="85" style="width:100%;">
+
+        <label>Rotate</label>
+        <input type="range" id="nameRotateSlider" min="-45" max="45" value="0" style="width:100%;">
+
+        <label>Shadow Depth</label>
+        <input type="range" id="nameShadowSlider" min="0" max="100" value="40" style="width:100%;">
+
+        <label>Effects</label>
+        <div class="shape-btns" id="effectBtns">
+          <button class="shape-btn active" data-effect="reflection">Reflection</button>
+          <button class="shape-btn" data-effect="none">None</button>
+        </div>
+
+        <label>Banner Color</label>
+        <div class="swatches" id="photoBgSwatches"></div>
+
+        <label>Text Color</label>
+        <div class="swatches" id="photoFgSwatches"></div>
+      </div>
+      <div class="canvas-col">
+        <canvas id="photoCanvas" width="600" height="600" style="touch-action:none; cursor:grab;"></canvas>
+        <button class="download-btn" id="photoDownloadBtn">Download Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="editPanel">
+    <div class="panel-label" style="display:flex; justify-content:space-between; align-items:center;">
+      <span>✂️ Pic Edit</span>
+      <button id="lockEditBtn" style="background:var(--bg); border:none; border-radius:10px; padding:6px 12px; font-size:12px; font-family:'Space Mono'; cursor:pointer; box-shadow:4px 4px 8px var(--shadow-dark), -4px -4px 8px var(--shadow-light); color:var(--ink);">🔓 Lock All</button>
+    </div>
+    <div class="logo-layout">
+      <div class="controls-col">
+        <label>Upload Photo</label>
+        <input type="file" id="editPhotoInput" accept="image/*" style="width:100%; color:var(--paper); font-size:13px;">
+
+        <label>Brightness</label>
+        <input type="range" id="editBrightness" min="50" max="150" value="100" style="width:100%;">
+
+        <label>Contrast</label>
+        <input type="range" id="editContrast" min="50" max="150" value="100" style="width:100%;">
+
+        <label>Saturation</label>
+        <input type="range" id="editSaturate" min="0" max="200" value="100" style="width:100%;">
+
+        <label>Blur</label>
+        <input type="range" id="editBlur" min="0" max="10" value="0" style="width:100%;">
+
+        <label>Filters</label>
+        <div class="shape-btns" id="editFilterBtns">
+          <button class="shape-btn active" data-filter="none">None</button>
+          <button class="shape-btn" data-filter="grayscale">B&W</button>
+          <button class="shape-btn" data-filter="sepia">Sepia</button>
+          <button class="shape-btn" data-filter="invert">Invert</button>
+        </div>
+
+        <label>Transform</label>
+        <div class="shape-btns">
+          <button class="shape-btn" id="editRotateBtn">Rotate 90°</button>
+          <button class="shape-btn" id="editFlipBtn">Flip H</button>
+        </div>
+
+        <div class="shape-btns" style="margin-top:10px;">
+          <button class="shape-btn" id="editResetBtn">Reset</button>
+        </div>
+      </div>
+      <div class="canvas-col">
+        <canvas id="editCanvas" width="600" height="600"></canvas>
+        <button class="download-btn" id="editDownloadBtn">Download Edited Photo</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>MADE WITH MR ALONE · POWERED BY MR ALONE</footer>
+</div>
+
+<script>
+const nameInput = document.getElementById('nameInput');
+const stylesGrid = document.getElementById('stylesGrid');
+const emptyStyles = document.getElementById('emptyStyles');
+const canvas = document.getElementById('logoCanvas');
+const ctx = canvas.getContext('2d');
+
+// ---------- Stylish text transforms ----------
+const maps = {
+  bold: "𝗔𝗕𝗖𝗗𝗘𝗙𝗚𝗛𝗜𝗝𝗞𝗟𝗠𝗡𝗢𝗣𝗤𝗥𝗦𝗧𝗨𝗩𝗪𝗫𝗬𝗭𝗮𝗯𝗰𝗱𝗲𝗳𝗴𝗵𝗶𝗷𝗸𝗹𝗺𝗻𝗼𝗽𝗾𝗿𝘀𝘁𝘂𝘃𝘄𝘅𝘆𝘇0123456789",
+  script: "𝒜ℬ𝒞𝒟ℰℱ𝒢ℋℐ𝒥𝒦ℒℳ𝒩𝒪𝒫𝒬ℛ𝒮𝒯𝒰𝒱𝒲𝒳𝒴𝒵𝒶𝒷𝒸𝒹ℯ𝒻ℊ𝒽𝒾𝒿𝓀𝓁𝓂𝓃ℴ𝓅𝓆𝓇𝓈𝓉𝓊𝓋𝓌𝓍𝓎𝓏0123456789",
+  double: "𝔸𝔹ℂ𝔻𝔼𝔽𝔾ℍ𝕀𝕁𝕂𝕃𝕄ℕ𝕆ℙℚℝ𝕊𝕋𝕌𝕍𝕎𝕏𝕐ℤ𝕒𝕓𝕔𝕕𝕖𝕗𝕘𝕙𝕚𝕛𝕜𝕝𝕞𝕟𝕠𝕡𝕢𝕣𝕤𝕥𝕦𝕧𝕨𝕩𝕪𝕫𝟘𝟙𝟚𝟛𝟜𝟝𝟞𝟟𝟠𝟡",
+  gothic: "𝔄𝔅ℭ𝔇𝔈𝔉𝔊ℌℑ𝔍𝔎𝔏𝔐𝔑𝔒𝔓𝔔ℜ𝔖𝔗𝔘𝔙𝔚𝔛𝔜ℨ𝔞𝔟𝔠𝔡𝔢𝔣𝔤𝔥𝔦𝔧𝔨𝔩𝔪𝔫𝔬𝔭𝔮𝔯𝔰𝔱𝔲𝔳𝔴𝔵𝔶𝔷0123456789",
+  circled: "ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏⓐⓑⓒⓓⓔⓕⓖⓗⓘⓙⓚⓛⓜⓝⓞⓟⓠⓡⓢⓣⓤⓥⓦⓧⓨⓩ⓪①②③④⑤⑥⑦⑧⑨",
+  fullwidth: "ＡＢＣＤＥＦＧＨＩＪＫＬＭＮＯＰＱＲＳＴＵＶＷＸＹＺａｂｃｄｅｆｇｈｉｊｋｌｍｎｏｐｑｒｓｔｕｖｗｘｙｚ０１２３４５６７８９",
+  smallcaps: "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘQʀꜱᴛᴜᴠᴡxʏᴢᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘqʀꜱᴛᴜᴠᴡxʏᴢ0123456789",
+  monospace: "𝙰𝙱𝙲𝙳𝙴𝙵𝙶𝙷𝙸𝙹𝙺𝙻𝙼𝙽𝙾𝙿𝚀𝚁𝚂𝚃𝚄𝚅𝚆𝚇𝚈𝚉𝚊𝚋𝚌𝚍𝚎𝚏𝚐𝚑𝚒𝚓𝚔𝚕𝚖𝚗𝚘𝚙𝚚𝚛𝚜𝚝𝚞𝚟𝚠𝚡𝚢𝚣0123456789",
+  superscript: "ᴬᴮᶜᴰᴱᶠᴳᴴᴵᴶᴷᴸᴹᴺᴼᴾQᴿˢᵀᵁⱽᵂˣʸᶻᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖqʳˢᵗᵘᵛʷˣʸᶻ⁰¹²³⁴⁵⁶⁷⁸⁹",
+};
+const source = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+function transform(name, mapKey){
+  const map = maps[mapKey];
+  let out = "";
+  for(const ch of name){
+    const idx = source.indexOf(ch);
+    out += idx === -1 ? ch : (map[idx] || ch);
+  }
+  return out;
+}
+
+function decorate(name, kind){
+  switch(kind){
+    case "arrows": return `»${name}«`;
+    case "stars": return `★彡${name}彡★`;
+    case "brackets": return `『${name}』`;
+    case "dots": return name.split("").join("·");
+    case "underline": return name.split("").join("͟");
+    case "waves": return `〜${name}〜`;
+    default: return name;
+  }
+}
+
+function fallbackCopy(text, onDone){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    onDone();
+  }catch(err){
+    console.warn('Copy failed', err);
+  }
+}
+
+function renderStyles(){
+  const raw = nameInput.value.trim();
+  stylesGrid.innerHTML = "";
+  if(!raw){
+    stylesGrid.appendChild(emptyStyles);
+    updateLogo();
+    return;
+  }
+
+  const variants = [
+    transform(raw, "bold"),
+    transform(raw, "script"),
+    transform(raw, "double"),
+    transform(raw, "gothic"),
+    transform(raw, "circled"),
+    transform(raw, "fullwidth"),
+    transform(raw, "smallcaps"),
+    transform(raw, "monospace"),
+    transform(raw, "superscript"),
+    decorate(transform(raw,"bold"), "stars"),
+    decorate(raw, "arrows"),
+    decorate(raw, "brackets"),
+    decorate(transform(raw,"script"), "waves"),
+    decorate(raw, "dots"),
+  ];
+
+  variants.forEach(text => {
+    const card = document.createElement('div');
+    card.className = 'style-card';
+    const span = document.createElement('div');
+    span.className = 'style-text';
+    span.textContent = text;
+    const btn = document.createElement('button');
+    btn.className = 'copy-btn';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', () => {
+      const showCopied = () => {
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 1200);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(showCopied).catch(() => fallbackCopy(text, showCopied));
+      } else {
+        fallbackCopy(text, showCopied);
+      }
+    });
+    card.appendChild(span);
+    card.appendChild(btn);
+    stylesGrid.appendChild(card);
+  });
+
+  updateLogo();
+}
+
+nameInput.addEventListener('input', renderStyles);
+
+const lockNameBtn = document.getElementById('lockNameBtn');
+const lockStatus = document.getElementById('lockStatus');
+let nameLocked = false;
+lockNameBtn.addEventListener('click', () => {
+  nameLocked = !nameLocked;
+  nameInput.disabled = nameLocked;
+  lockNameBtn.textContent = nameLocked ? '🔒' : '🔓';
+  lockStatus.style.display = nameLocked ? 'block' : 'none';
+});
+
+// ---------- Logo badge ----------
+const bgColors = ["#FF3D8A", "#FFC93C", "#26D0CE", "#1B1035", "#FBF7F0", "#7A5CFF"];
+const fgColors = ["#FBF7F0", "#1B1035", "#FF3D8A", "#FFC93C", "#26D0CE"];
+let bgColor = bgColors[0];
+let fgColor = fgColors[0];
+let shape = "circle";
+let avatarType = "boy";
+
+document.querySelectorAll('#avatarBtns .shape-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#avatarBtns .shape-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    avatarType = btn.dataset.avatar;
+    updateLogo();
+  });
+});
+
+function buildSwatches(container, colors, selected, onPick){
+  container.innerHTML = "";
+  colors.forEach(c => {
+    const sw = document.createElement('div');
+    sw.className = 'swatch' + (c === selected ? ' active' : '');
+    sw.style.background = c;
+    sw.addEventListener('click', () => {
+      onPick(c);
+      [...container.children].forEach(el => el.classList.remove('active'));
+      sw.classList.add('active');
+      updateLogo();
+    });
+    container.appendChild(sw);
+  });
+}
+
+buildSwatches(document.getElementById('bgSwatches'), bgColors, bgColor, c => bgColor = c);
+buildSwatches(document.getElementById('fgSwatches'), fgColors, fgColor, c => fgColor = c);
+
+document.querySelectorAll('#shapeBtns .shape-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#shapeBtns .shape-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    shape = btn.dataset.shape;
+    updateLogo();
+  });
+});
+
+function getInitials(name){
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if(parts.length === 0) return "?";
+  if(parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+  return (parts[0][0] + parts[1][0]).toUpperCase();
+}
+
+function drawShapePath(cx, cy, r, kind){
+  ctx.beginPath();
+  if(kind === "circle"){
+    ctx.arc(cx, cy, r, 0, Math.PI*2);
+  } else if(kind === "square"){
+    const s = r*1.55;
+    const radius = 40;
+    const x = cx - s/2, y = cy - s/2, w = s, h = s;
+    ctx.moveTo(x+radius, y);
+    ctx.arcTo(x+w, y, x+w, y+h, radius);
+    ctx.arcTo(x+w, y+h, x, y+h, radius);
+    ctx.arcTo(x, y+h, x, y, radius);
+    ctx.arcTo(x, y, x+w, y, radius);
+  } else if(kind === "hex"){
+    const sides = 6;
+    for(let i=0;i<sides;i++){
+      const angle = (Math.PI/180)*(60*i - 30);
+      const px = cx + r*Math.cos(angle);
+      const py = cy + r*Math.sin(angle);
+      if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    }
+  }
+  ctx.closePath();
+}
+
+function drawBoyAvatar(cx, cy, r, skin, outfit){
+  // neck + shoulders / outfit
+  ctx.beginPath();
+  ctx.moveTo(cx - r*0.55, cy + r*1.15);
+  ctx.quadraticCurveTo(cx - r*0.5, cy + r*0.35, cx, cy + r*0.35);
+  ctx.quadraticCurveTo(cx + r*0.5, cy + r*0.35, cx + r*0.55, cy + r*1.15);
+  ctx.closePath();
+  ctx.fillStyle = outfit;
+  ctx.fill();
+
+  // collar
+  ctx.beginPath();
+  ctx.moveTo(cx - r*0.18, cy + r*0.4);
+  ctx.lineTo(cx, cy + r*0.62);
+  ctx.lineTo(cx + r*0.18, cy + r*0.4);
+  ctx.fillStyle = "rgba(255,255,255,0.85)";
+  ctx.fill();
+
+  // head
+  ctx.beginPath();
+  ctx.arc(cx, cy - r*0.12, r*0.46, 0, Math.PI*2);
+  ctx.fillStyle = skin;
+  ctx.fill();
+
+  // ears
+  [-1,1].forEach(dir=>{
+    ctx.beginPath();
+    ctx.arc(cx + dir*r*0.44, cy - r*0.1, r*0.08, 0, Math.PI*2);
+    ctx.fillStyle = skin;
+    ctx.fill();
+  });
+
+  // hair (short, boyish)
+  ctx.beginPath();
+  ctx.arc(cx, cy - r*0.32, r*0.5, Math.PI*1.02, Math.PI*1.98);
+  ctx.quadraticCurveTo(cx + r*0.5, cy - r*0.05, cx + r*0.38, cy - r*0.28);
+  ctx.quadraticCurveTo(cx, cy - r*0.5, cx - r*0.38, cy - r*0.28);
+  ctx.quadraticCurveTo(cx - r*0.5, cy - r*0.05, cx - r*0.5, cy - r*0.05);
+  ctx.closePath();
+  ctx.fillStyle = "#2B1B12";
+  ctx.fill();
+
+  // eyes
+  ctx.fillStyle = "#1B1035";
+  [-1,1].forEach(dir=>{
+    ctx.beginPath();
+    ctx.ellipse(cx + dir*r*0.16, cy - r*0.1, r*0.045, r*0.06, 0, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  // smile
+  ctx.beginPath();
+  ctx.arc(cx, cy - r*0.02, r*0.14, Math.PI*0.15, Math.PI*0.85);
+  ctx.strokeStyle = "#8B4A2B";
+  ctx.lineWidth = r*0.03;
+  ctx.lineCap = "round";
+  ctx.stroke();
+}
+
+function drawGirlAvatar(cx, cy, r, skin, outfit){
+  // shoulders / outfit
+  ctx.beginPath();
+  ctx.moveTo(cx - r*0.6, cy + r*1.15);
+  ctx.quadraticCurveTo(cx - r*0.55, cy + r*0.4, cx, cy + r*0.4);
+  ctx.quadraticCurveTo(cx + r*0.55, cy + r*0.4, cx + r*0.6, cy + r*1.15);
+  ctx.closePath();
+  ctx.fillStyle = outfit;
+  ctx.fill();
+
+  // long hair back layer
+  ctx.beginPath();
+  ctx.moveTo(cx - r*0.5, cy - r*0.15);
+  ctx.quadraticCurveTo(cx - r*0.62, cy + r*0.55, cx - r*0.42, cy + r*0.85);
+  ctx.quadraticCurveTo(cx - r*0.3, cy + r*0.4, cx - r*0.34, cy - r*0.1);
+  ctx.closePath();
+  ctx.fillStyle = "#3A2418";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx + r*0.5, cy - r*0.15);
+  ctx.quadraticCurveTo(cx + r*0.62, cy + r*0.55, cx + r*0.42, cy + r*0.85);
+  ctx.quadraticCurveTo(cx + r*0.3, cy + r*0.4, cx + r*0.34, cy - r*0.1);
+  ctx.closePath();
+  ctx.fillStyle = "#3A2418";
+  ctx.fill();
+
+  // collar
+  ctx.beginPath();
+  ctx.moveTo(cx - r*0.16, cy + r*0.44);
+  ctx.lineTo(cx, cy + r*0.64);
+  ctx.lineTo(cx + r*0.16, cy + r*0.44);
+  ctx.fillStyle = "rgba(255,255,255,0.85)";
+  ctx.fill();
+
+  // head
+  ctx.beginPath();
+  ctx.arc(cx, cy - r*0.12, r*0.44, 0, Math.PI*2);
+  ctx.fillStyle = skin;
+  ctx.fill();
+
+  // hair top + bangs
+  ctx.beginPath();
+  ctx.arc(cx, cy - r*0.34, r*0.47, Math.PI*1.05, Math.PI*1.95);
+  ctx.quadraticCurveTo(cx + r*0.46, cy - r*0.15, cx + r*0.34, cy - r*0.18);
+  ctx.quadraticCurveTo(cx + r*0.15, cy - r*0.02, cx, cy - r*0.12);
+  ctx.quadraticCurveTo(cx - r*0.15, cy - r*0.02, cx - r*0.34, cy - r*0.18);
+  ctx.quadraticCurveTo(cx - r*0.46, cy - r*0.15, cx - r*0.47, cy - r*0.34);
+  ctx.closePath();
+  ctx.fillStyle = "#3A2418";
+  ctx.fill();
+
+  // hair bow
+  ctx.beginPath();
+  ctx.moveTo(cx + r*0.3, cy - r*0.52);
+  ctx.lineTo(cx + r*0.44, cy - r*0.62);
+  ctx.lineTo(cx + r*0.44, cy - r*0.42);
+  ctx.closePath();
+  ctx.moveTo(cx + r*0.3, cy - r*0.52);
+  ctx.lineTo(cx + r*0.16, cy - r*0.62);
+  ctx.lineTo(cx + r*0.16, cy - r*0.42);
+  ctx.closePath();
+  ctx.fillStyle = "#FF3D8A";
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(cx + r*0.3, cy - r*0.52, r*0.06, 0, Math.PI*2);
+  ctx.fillStyle = "#FF3D8A";
+  ctx.fill();
+
+  // eyes
+  ctx.fillStyle = "#1B1035";
+  [-1,1].forEach(dir=>{
+    ctx.beginPath();
+    ctx.ellipse(cx + dir*r*0.15, cy - r*0.1, r*0.045, r*0.065, 0, 0, Math.PI*2);
+    ctx.fill();
+  });
+
+  // lashes
+  ctx.strokeStyle = "#1B1035";
+  ctx.lineWidth = r*0.015;
+  [-1,1].forEach(dir=>{
+    ctx.beginPath();
+    ctx.moveTo(cx + dir*r*0.2, cy - r*0.16);
+    ctx.lineTo(cx + dir*r*0.24, cy - r*0.19);
+    ctx.stroke();
+  });
+
+  // smile
+  ctx.beginPath();
+  ctx.arc(cx, cy - r*0.02, r*0.13, Math.PI*0.15, Math.PI*0.85);
+  ctx.strokeStyle = "#C2456B";
+  ctx.lineWidth = r*0.03;
+  ctx.lineCap = "round";
+  ctx.stroke();
+}
+
+function updateLogo(){
+  const raw = nameInput.value.trim();
+  const size = canvas.width;
+  const cx = size/2, cy = size*0.42, r = size*0.34;
+
+  ctx.clearRect(0,0,size,size);
+
+  // background shape with gradient
+  const grad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+  grad.addColorStop(0, bgColor);
+  grad.addColorStop(1, "#1B1035");
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.35)";
+  ctx.shadowBlur = 30;
+  ctx.shadowOffsetY = 12;
+  drawShapePath(cx, cy, r, shape);
+  ctx.fillStyle = grad;
+  ctx.fill();
+  ctx.restore();
+
+  // clip so avatar stays inside frame
+  ctx.save();
+  drawShapePath(cx, cy, r, shape);
+  ctx.clip();
+
+  if(avatarType === "boy"){
+    drawBoyAvatar(cx, cy + r*0.06, r, "#E8B08A", fgColor);
+  } else if(avatarType === "girl"){
+    drawGirlAvatar(cx, cy + r*0.06, r, "#E8B08A", fgColor);
+  } else {
+    const initials = getInitials(raw || "N A");
+    ctx.fillStyle = fgColor;
+    ctx.font = `700 ${size*0.34}px Poppins, sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(initials, cx, cy + size*0.02);
+  }
+  ctx.restore();
+
+  // frame ring
+  drawShapePath(cx, cy, r, shape);
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "rgba(255,255,255,0.3)";
+  ctx.stroke();
+
+  // name banner under avatar
+  const displayName = raw || "Mr Alone";
+  ctx.font = `800 ${size*0.075}px Anton, sans-serif`;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  const textWidth = ctx.measureText(displayName.toUpperCase()).width;
+  const bannerW = Math.min(size*0.92, textWidth + size*0.12);
+  const bannerH = size*0.12;
+  const bannerY = cy + r + size*0.14;
+
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,0.3)";
+  ctx.shadowBlur = 10;
+  ctx.shadowOffsetY = 4;
+  ctx.beginPath();
+  const bx = cx - bannerW/2, by = bannerY - bannerH/2, brad = bannerH/2;
+  ctx.moveTo(bx+brad, by);
+  ctx.arcTo(bx+bannerW, by, bx+bannerW, by+bannerH, brad);
+  ctx.arcTo(bx+bannerW, by+bannerH, bx, by+bannerH, brad);
+  ctx.arcTo(bx, by+bannerH, bx, by, brad);
+  ctx.arcTo(bx, by, bx+bannerW, by, brad);
+  ctx.closePath();
+  ctx.fillStyle = bgColor;
+  ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = fgColor;
+  ctx.fillText(displayName.toUpperCase(), cx, bannerY + size*0.005);
+
+  // permanent watermark
+  const wmText = "EDIT BY MR ALONE";
+  ctx.font = `700 ${size*0.024}px 'Space Mono', monospace`;
+  const wmW = ctx.measureText(wmText).width;
+  const wmPadX = size*0.018, wmH = size*0.04;
+  const wmX = size - wmW - wmPadX*2 - size*0.02;
+  const wmY = size*0.02;
+  ctx.fillStyle = "rgba(0,0,0,0.35)";
+  ctx.beginPath();
+  const wrad = wmH/2, wbw = wmW + wmPadX*2;
+  ctx.moveTo(wmX+wrad, wmY);
+  ctx.arcTo(wmX+wbw, wmY, wmX+wbw, wmY+wmH, wrad);
+  ctx.arcTo(wmX+wbw, wmY+wmH, wmX, wmY+wmH, wrad);
+  ctx.arcTo(wmX, wmY+wmH, wmX, wmY, wrad);
+  ctx.arcTo(wmX, wmY, wmX+wbw, wmY, wrad);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "rgba(255,255,255,0.85)";
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillText(wmText, wmX + wmPadX, wmY + wmH/2 + 1);
+}
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  const raw = nameInput.value.trim() || "logo";
+  const link = document.createElement('a');
+  link.download = raw.replace(/\s+/g,'_') + "_logo.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+});
+
+// ---------- Photo DP with Name ----------
+const photoCanvas = document.getElementById('photoCanvas');
+const photoCtx = photoCanvas.getContext('2d');
+const photoInput = document.getElementById('photoInput');
+const urduNameInput = document.getElementById('urduNameInput');
+const photoNameInput = document.getElementById('photoNameInput');
+const lockPhotoNameBtn = document.getElementById('lockPhotoNameBtn');
+const photoLockStatus = document.getElementById('photoLockStatus');
+let photoNameLocked = false;
+lockPhotoNameBtn.addEventListener('click', () => {
+  photoNameLocked = !photoNameLocked;
+  photoNameInput.disabled = photoNameLocked;
+  lockPhotoNameBtn.textContent = photoNameLocked ? '🔒' : '🔓';
+  photoLockStatus.style.display = photoNameLocked ? 'block' : 'none';
+  if(!photoNameLocked) photoNameTouched = false;
+});
+let photoNameTouched = false;
+photoNameInput.addEventListener('input', () => { photoNameTouched = true; drawPhotoCanvas(); });
+photoNameInput.addEventListener('blur', () => {
+  if(photoNameInput.value.trim() && !photoNameLocked){
+    photoNameLocked = true;
+    photoNameInput.disabled = true;
+    lockPhotoNameBtn.textContent = '🔒';
+    photoLockStatus.style.display = 'block';
+  }
+});
+
+const lockUrduNameBtn = document.getElementById('lockUrduNameBtn');
+const urduLockStatus = document.getElementById('urduLockStatus');
+let urduNameLocked = false;
+lockUrduNameBtn.addEventListener('click', () => {
+  urduNameLocked = !urduNameLocked;
+  urduNameInput.disabled = urduNameLocked;
+  lockUrduNameBtn.textContent = urduNameLocked ? '🔒' : '🔓';
+  urduLockStatus.style.display = urduNameLocked ? 'block' : 'none';
+});
+urduNameInput.addEventListener('blur', () => {
+  if(urduNameInput.value.trim() && !urduNameLocked){
+    urduNameLocked = true;
+    urduNameInput.disabled = true;
+    lockUrduNameBtn.textContent = '🔒';
+    urduLockStatus.style.display = 'block';
+  }
+});
+const nameSizeSlider = document.getElementById('nameSizeSlider');
+const namePosSlider = document.getElementById('namePosSlider');
+const nameRotateSlider = document.getElementById('nameRotateSlider');
+const nameShadowSlider = document.getElementById('nameShadowSlider');
+let uploadedImg = null;
+let photoBg = "#FF3D8A";
+let photoFg = "#FBF7F0";
+let effectKind = "reflection";
+
+buildSwatches(document.getElementById('photoBgSwatches'), bgColors, photoBg, c => { photoBg = c; });
+buildSwatches(document.getElementById('photoFgSwatches'), fgColors, photoFg, c => { photoFg = c; });
+document.getElementById('photoBgSwatches').addEventListener('click', drawPhotoCanvas);
+document.getElementById('photoFgSwatches').addEventListener('click', drawPhotoCanvas);
+
+[nameSizeSlider, namePosSlider, nameRotateSlider, nameShadowSlider].forEach(inp => {
+  inp.addEventListener('input', drawPhotoCanvas);
+});
+
+document.querySelectorAll('#effectBtns .shape-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#effectBtns .shape-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    effectKind = btn.dataset.effect;
+    drawPhotoCanvas();
+  });
+});
+
+photoInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => { uploadedImg = img; drawPhotoCanvas(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+// drag to reposition name vertically, directly on the canvas
+let isDragging = false;
+function posFromEvent(e){
+  const rect = photoCanvas.getBoundingClientRect();
+  const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+  const relY = (clientY - rect.top) / rect.height;
+  return Math.min(100, Math.max(0, Math.round(relY * 100)));
+}
+photoCanvas.addEventListener('pointerdown', (e) => {
+  isDragging = true;
+  photoCanvas.style.cursor = 'grabbing';
+  namePosSlider.value = posFromEvent(e);
+  drawPhotoCanvas();
+});
+window.addEventListener('pointermove', (e) => {
+  if(!isDragging) return;
+  namePosSlider.value = posFromEvent(e);
+  drawPhotoCanvas();
+});
+window.addEventListener('pointerup', () => {
+  isDragging = false;
+  photoCanvas.style.cursor = 'grab';
+});
+
+function drawPhotoCanvas(){
+  const size = photoCanvas.width;
+  photoCtx.clearRect(0,0,size,size);
+
+  if(!uploadedImg){
+    photoCtx.fillStyle = "rgba(255,255,255,0.06)";
+    photoCtx.fillRect(0,0,size,size);
+    photoCtx.fillStyle = "rgba(14,59,52,0.35)";
+    photoCtx.font = "600 20px Poppins, sans-serif";
+    photoCtx.textAlign = "center";
+    photoCtx.textBaseline = "middle";
+    photoCtx.fillText("Upload a photo to preview", size/2, size/2);
+    return;
+  }
+
+  // cover-fit draw
+  const iw = uploadedImg.width, ih = uploadedImg.height;
+  const scale = Math.max(size/iw, size/ih);
+  const dw = iw*scale, dh = ih*scale;
+  const dx = (size - dw)/2, dy = (size - dh)/2;
+  photoCtx.drawImage(uploadedImg, dx, dy, dw, dh);
+
+  const raw = photoNameInput.value.trim() || "Mr Alone";
+  const sizeScale = nameSizeSlider.value / 100;
+  const posPercent = namePosSlider.value / 100;
+  const rotateDeg = Number(nameRotateSlider.value);
+  const shadowAmt = nameShadowSlider.value / 100;
+  const centerY = size * posPercent;
+
+  const fontSize = size * 0.075 * sizeScale;
+  photoCtx.font = `800 ${fontSize}px Anton, sans-serif`;
+  const textW = photoCtx.measureText(raw.toUpperCase()).width;
+  const pillW = Math.min(size*0.9, textW + size*0.12*sizeScale);
+  const pillH = fontSize * 1.55;
+  const rad = pillH/2;
+
+  function drawPill(cy, alpha, flip){
+    photoCtx.save();
+    photoCtx.translate(size/2, cy);
+    photoCtx.rotate(rotateDeg * Math.PI/180);
+    if(flip) photoCtx.scale(1, -1);
+    photoCtx.globalAlpha = alpha;
+
+    photoCtx.save();
+    photoCtx.shadowColor = `rgba(0,0,0,${0.15 + shadowAmt*0.6})`;
+    photoCtx.shadowBlur = 6 + shadowAmt*30;
+    photoCtx.shadowOffsetY = 4 + shadowAmt*14;
+    photoCtx.beginPath();
+    const px = -pillW/2, py = -pillH/2;
+    photoCtx.moveTo(px+rad, py);
+    photoCtx.arcTo(px+pillW, py, px+pillW, py+pillH, rad);
+    photoCtx.arcTo(px+pillW, py+pillH, px, py+pillH, rad);
+    photoCtx.arcTo(px, py+pillH, px, py, rad);
+    photoCtx.arcTo(px, py, px+pillW, py, rad);
+    photoCtx.closePath();
+    photoCtx.fillStyle = photoBg;
+    photoCtx.fill();
+    photoCtx.restore();
+
+    photoCtx.fillStyle = photoFg;
+    photoCtx.textAlign = "center";
+    photoCtx.textBaseline = "middle";
+    photoCtx.fillText(raw.toUpperCase(), 0, fontSize*0.03);
+    photoCtx.restore();
+  }
+
+  // reflection (mirrored, faded, below the main pill)
+  if(effectKind === "reflection"){
+    drawPill(centerY + pillH*1.05, 0.22, true);
+  }
+  drawPill(centerY, 1, false);
+
+  // Urdu name banner (fixed opposite edge from the draggable name so they don't overlap)
+  const urduRaw = urduNameInput.value.trim();
+  if(urduRaw){
+    const urduBannerH = size*0.09;
+    const urduY = posPercent > 0.5 ? size*0.04 : size - urduBannerH - size*0.04;
+
+    photoCtx.save();
+    photoCtx.shadowColor = "rgba(0,0,0,0.4)";
+    photoCtx.shadowBlur = 10;
+    photoCtx.shadowOffsetY = 3;
+    photoCtx.fillStyle = "rgba(180,20,20,0.9)";
+    photoCtx.fillRect(size*0.06, urduY, size*0.88, urduBannerH);
+    photoCtx.restore();
+
+    photoCtx.fillStyle = "#FFFFFF";
+    photoCtx.font = `800 ${size*0.055}px "Noto Nastaliq Urdu", serif`;
+    photoCtx.textAlign = "center";
+    photoCtx.textBaseline = "middle";
+    photoCtx.direction = "rtl";
+    photoCtx.fillText(urduRaw, size/2, urduY + urduBannerH/2 + size*0.005);
+  }
+
+  // permanent watermark
+  const wmText = "EDIT BY MR ALONE";
+  photoCtx.font = `700 ${size*0.028}px 'Space Mono', monospace`;
+  const wmW = photoCtx.measureText(wmText).width;
+  const wmPadX = size*0.02, wmPadY = size*0.014;
+  const wmH = size*0.045;
+  const wmX = size - wmW - wmPadX*2 - size*0.025;
+  const wmY = size - wmH - size*0.025;
+
+  photoCtx.fillStyle = "rgba(0,0,0,0.45)";
+  photoCtx.beginPath();
+  const wrad = wmH/2;
+  const wbw = wmW + wmPadX*2;
+  photoCtx.moveTo(wmX+wrad, wmY);
+  photoCtx.arcTo(wmX+wbw, wmY, wmX+wbw, wmY+wmH, wrad);
+  photoCtx.arcTo(wmX+wbw, wmY+wmH, wmX, wmY+wmH, wrad);
+  photoCtx.arcTo(wmX, wmY+wmH, wmX, wmY, wrad);
+  photoCtx.arcTo(wmX, wmY, wmX+wbw, wmY, wrad);
+  photoCtx.closePath();
+  photoCtx.fill();
+
+  photoCtx.fillStyle = "rgba(255,255,255,0.9)";
+  photoCtx.textAlign = "left";
+  photoCtx.textBaseline = "middle";
+  photoCtx.direction = "ltr";
+  photoCtx.fillText(wmText, wmX + wmPadX, wmY + wmH/2 + 1);
+}
+
+nameInput.addEventListener('input', () => {
+  if(!photoNameLocked && !photoNameTouched){
+    photoNameInput.value = nameInput.value;
+  }
+  drawPhotoCanvas();
+});
+urduNameInput.addEventListener('input', drawPhotoCanvas);
+
+document.getElementById('photoDownloadBtn').addEventListener('click', () => {
+  if(!uploadedImg){ alert('Please upload a photo first.'); return; }
+  const raw = photoNameInput.value.trim() || "dp";
+  const link = document.createElement('a');
+  link.download = raw.replace(/\s+/g,'_') + "_dp.png";
+  link.href = photoCanvas.toDataURL("image/png");
+  link.click();
+});
+
+drawPhotoCanvas();
+if(document.fonts && document.fonts.ready){
+  document.fonts.ready.then(() => { drawPhotoCanvas(); updateLogo(); });
+}
+
+// ---------- Pic Edit ----------
+const editCanvas = document.getElementById('editCanvas');
+const editCtx = editCanvas.getContext('2d');
+const editPhotoInput = document.getElementById('editPhotoInput');
+const editBrightness = document.getElementById('editBrightness');
+const editContrast = document.getElementById('editContrast');
+const editSaturate = document.getElementById('editSaturate');
+const editBlur = document.getElementById('editBlur');
+
+let editImg = null;
+let editFilterKind = "none";
+let editRotation = 0;
+let editFlipH = false;
+
+editPhotoInput.addEventListener('change', (e) => {
+  const file = e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => { editImg = img; editRotation = 0; editFlipH = false; drawEditCanvas(); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+[editBrightness, editContrast, editSaturate, editBlur].forEach(inp => {
+  inp.addEventListener('input', drawEditCanvas);
+});
+
+document.querySelectorAll('#editFilterBtns .shape-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#editFilterBtns .shape-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    editFilterKind = btn.dataset.filter;
+    drawEditCanvas();
+  });
+});
+
+document.getElementById('editRotateBtn').addEventListener('click', () => {
+  editRotation = (editRotation + 90) % 360;
+  drawEditCanvas();
+});
+document.getElementById('editFlipBtn').addEventListener('click', () => {
+  editFlipH = !editFlipH;
+  drawEditCanvas();
+});
+document.getElementById('editResetBtn').addEventListener('click', () => {
+  editBrightness.value = 100;
+  editContrast.value = 100;
+  editSaturate.value = 100;
+  editBlur.value = 0;
+  editFilterKind = "none";
+  editRotation = 0;
+  editFlipH = false;
+  document.querySelectorAll('#editFilterBtns .shape-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector('#editFilterBtns .shape-btn[data-filter="none"]').classList.add('active');
+  drawEditCanvas();
+});
+
+function drawEditCanvas(){
+  const size = editCanvas.width;
+  editCtx.clearRect(0,0,size,size);
+  editCtx.filter = "none";
+
+  if(!editImg){
+    editCtx.fillStyle = "rgba(255,255,255,0.06)";
+    editCtx.fillRect(0,0,size,size);
+    editCtx.fillStyle = "rgba(14,59,52,0.35)";
+    editCtx.font = "600 20px Poppins, sans-serif";
+    editCtx.textAlign = "center";
+    editCtx.textBaseline = "middle";
+    editCtx.fillText("Upload a photo to edit", size/2, size/2);
+    return;
+  }
+
+  let filterStr = `brightness(${editBrightness.value}%) contrast(${editContrast.value}%) saturate(${editSaturate.value}%) blur(${editBlur.value}px)`;
+  if(editFilterKind === "grayscale") filterStr += " grayscale(100%)";
+  if(editFilterKind === "sepia") filterStr += " sepia(100%)";
+  if(editFilterKind === "invert") filterStr += " invert(100%)";
+  editCtx.filter = filterStr;
+
+  editCtx.save();
+  editCtx.translate(size/2, size/2);
+  editCtx.rotate(editRotation * Math.PI/180);
+  if(editFlipH) editCtx.scale(-1, 1);
+
+  const iw = editImg.width, ih = editImg.height;
+  const rotated = editRotation % 180 !== 0;
+  const targetW = rotated ? size*(ih/iw > 1 ? size/ih*iw : size) : size;
+  const scale = rotated ? Math.max(size/ih, size/iw) : Math.max(size/iw, size/ih);
+  const dw = iw*scale, dh = ih*scale;
+  editCtx.drawImage(editImg, -dw/2, -dh/2, dw, dh);
+  editCtx.restore();
+  editCtx.filter = "none";
+
+  // permanent watermark (mandatory on every exported photo)
+  const wmText = "EDIT BY MR ALONE";
+  editCtx.font = `700 ${size*0.028}px 'Space Mono', monospace`;
+  const wmW = editCtx.measureText(wmText).width;
+  const wmPadX = size*0.02, wmH = size*0.045;
+  const wmX = size - wmW - wmPadX*2 - size*0.025;
+  const wmY = size - wmH - size*0.025;
+
+  editCtx.fillStyle = "rgba(0,0,0,0.45)";
+  editCtx.beginPath();
+  const wrad = wmH/2, wbw = wmW + wmPadX*2;
+  editCtx.moveTo(wmX+wrad, wmY);
+  editCtx.arcTo(wmX+wbw, wmY, wmX+wbw, wmY+wmH, wrad);
+  editCtx.arcTo(wmX+wbw, wmY+wmH, wmX, wmY+wmH, wrad);
+  editCtx.arcTo(wmX, wmY+wmH, wmX, wmY, wrad);
+  editCtx.arcTo(wmX, wmY, wmX+wbw, wmY, wrad);
+  editCtx.closePath();
+  editCtx.fill();
+
+  editCtx.fillStyle = "rgba(255,255,255,0.9)";
+  editCtx.textAlign = "left";
+  editCtx.textBaseline = "middle";
+  editCtx.fillText(wmText, wmX + wmPadX, wmY + wmH/2 + 1);
+}
+
+document.getElementById('editDownloadBtn').addEventListener('click', () => {
+  if(!editImg){ alert('Please upload a photo first.'); return; }
+  const link = document.createElement('a');
+  link.download = "edited_photo.png";
+  link.href = editCanvas.toDataURL("image/png");
+  link.click();
+});
+
+drawEditCanvas();
+
+// ---------- Lock All (per panel) ----------
+function setupPanelLock(panelId, btnId){
+  const panel = document.getElementById(panelId);
+  const btn = document.getElementById(btnId);
+  let locked = false;
+  btn.addEventListener('click', () => {
+    locked = !locked;
+    const controls = panel.querySelectorAll('input, button');
+    controls.forEach(el => {
+      if(el === btn) return;
+      if(el.classList.contains('download-btn')) return; // keep download always usable
+      el.disabled = locked;
+    });
+    btn.textContent = locked ? '🔒 Locked' : '🔓 Lock All';
+  });
+}
+setupPanelLock('logoPanel', 'lockLogoBtn');
+setupPanelLock('photoPanel', 'lockPhotoAllBtn');
+setupPanelLock('editPanel', 'lockEditBtn');
+
+// init
+updateLogo();
+</script>
+</body>
+</html>
